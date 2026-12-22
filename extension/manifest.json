@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Wikipedia すっきり表示",
+  "version": "1.0.0",
+  "description": "日本語版ウィキペディアの編集リンクを非表示にし、サイドバーや目次を小さく整理します。右下のボタンでいつでも表示を切り替えられます。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ja.wikipedia.org/wiki/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

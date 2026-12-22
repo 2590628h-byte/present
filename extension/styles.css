@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Wikipedia すっきり表示 (Clean Mode)
+   html.wiki-clean-mode が付与されているときのみ適用され、
+   クラスを外すと完全に元の表示へ戻る。
+   ========================================================================== */
+
+/* 1. 編集に関係する部分を非表示にする */
+html.wiki-clean-mode .mw-editsection,
+html.wiki-clean-mode .mw-editsection-like,
+html.wiki-clean-mode .mw-editsection-bracket,
+html.wiki-clean-mode .mw-editsection-divider,
+html.wiki-clean-mode .mw-editsection-visualeditor,
+html.wiki-clean-mode [data-mw-editsection],
+html.wiki-clean-mode #ca-edit,
+html.wiki-clean-mode #ca-ve-edit,
+html.wiki-clean-mode #ca-viewsource,
+html.wiki-clean-mode #ca-addsection,
+html.wiki-clean-mode #ca-history,
+html.wiki-clean-mode #ca-watch,
+html.wiki-clean-mode #ca-unwatch,
+html.wiki-clean-mode #ca-move,
+html.wiki-clean-mode #ca-delete,
+html.wiki-clean-mode #ca-protect,
+html.wiki-clean-mode #ca-unprotect,
+html.wiki-clean-mode #ca-talk,
+html.wiki-clean-mode #ca-edit-sticky-header,
+html.wiki-clean-mode #ca-ve-edit-sticky-header,
+html.wiki-clean-mode #ca-viewsource-sticky-header,
+html.wiki-clean-mode #ca-addsection-sticky-header,
+html.wiki-clean-mode #ca-history-sticky-header,
+html.wiki-clean-mode #ca-watch-sticky-header,
+html.wiki-clean-mode #ca-unwatch-sticky-header,
+html.wiki-clean-mode #ca-talk-sticky-header,
+html.wiki-clean-mode #ca-subject-sticky-header,
+html.wiki-clean-mode .vector-sticky-header-edit,
+html.wiki-clean-mode #p-cactions,
+html.wiki-clean-mode #vector-page-tools-dropdown,
+html.wiki-clean-mode #vector-page-tools-pinned-container,
+html.wiki-clean-mode .vector-page-tools-landmark,
+html.wiki-clean-mode #t-edit,
+html.wiki-clean-mode #t-upload,
+html.wiki-clean-mode #t-specialpages,
+html.wiki-clean-mode #t-whatlinkshere,
+html.wiki-clean-mode #t-recentchangeslinked,
+html.wiki-clean-mode #t-info,
+html.wiki-clean-mode #t-permalink,
+html.wiki-clean-mode #t-wikibase,
+html.wiki-clean-mode #t-cite,
+html.wiki-clean-mode #p-tb,
+html.wiki-clean-mode #p-interaction,
+html.wiki-clean-mode #p-participate,
+html.wiki-clean-mode #p-coll-print_export {
+  display: none !important;
+}
+
+/* 2. サイドバーや目次など、読みたいときに邪魔になる部分を小さく整理する */
+
+/* Vector 2022: 目次・メインメニュー・表示設定を折りたたみ、ホバー/フォーカスで展開 */
+html.wiki-clean-mode #vector-toc,
+html.wiki-clean-mode .vector-toc,
+html.wiki-clean-mode #vector-main-menu-pinned-container,
+html.wiki-clean-mode #vector-appearance-pinned-container {
+  box-sizing: border-box !important;
+  max-height: 3.1em !important;
+  overflow: hidden !important;
+  padding: 6px 10px !important;
+  opacity: 0.72;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.92);
+  transition: max-height 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.wiki-clean-mode #vector-toc:hover,
+html.wiki-clean-mode #vector-toc:focus-within,
+html.wiki-clean-mode .vector-toc:hover,
+html.wiki-clean-mode .vector-toc:focus-within,
+html.wiki-clean-mode #vector-main-menu-pinned-container:hover,
+html.wiki-clean-mode #vector-main-menu-pinned-container:focus-within,
+html.wiki-clean-mode #vector-appearance-pinned-container:hover,
+html.wiki-clean-mode #vector-appearance-pinned-container:focus-within {
+  max-height: 75vh !important;
+  overflow-y: auto !important;
+  opacity: 1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+html.wiki-clean-mode #vector-toc .vector-toc-contents,
+html.wiki-clean-mode .vector-toc .vector-toc-contents {
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+
+html.wiki-clean-mode .vector-column-start {
+  font-size: 0.9em;
+}
+
+html.wiki-clean-mode .vector-column-end {
+  font-size: 0.85em;
+}
+
+/* Vector 2022: メインコンテンツをやや広く読みやすく */
+html.wiki-clean-mode body.skin-vector-2022 .mw-page-container-inner {
+  column-gap: 16px;
+}
+
+/* 旧 Vector: 記事内の目次 (#toc) を小さく整理し、ホバー/フォーカスで展開 */
+html.wiki-clean-mode #toc,
+html.wiki-clean-mode .toc {
+  box-sizing: border-box !important;
+  max-width: 16rem;
+  max-height: 2.8em !important;
+  overflow: hidden !important;
+  padding: 6px 12px !important;
+  opacity: 0.78;
+  border-radius: 8px;
+  transition: max-height 0.2s ease, max-width 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.wiki-clean-mode #toc:hover,
+html.wiki-clean-mode #toc:focus-within,
+html.wiki-clean-mode .toc:hover,
+html.wiki-clean-mode .toc:focus-within {
+  max-width: 32rem;
+  max-height: 65vh !important;
+  overflow-y: auto !important;
+  opacity: 1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+html.wiki-clean-mode #toc ul,
+html.wiki-clean-mode .toc ul {
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+/* 旧 Vector: 左サイドバー (#mw-panel) を細く整理し、ホバー/フォーカスで展開 */
+html.wiki-clean-mode body:not(.skin-vector-2022) #mw-panel {
+  box-sizing: border-box !important;
+  width: 2.4em !important;
+  overflow: hidden !important;
+  opacity: 0.35;
+  background-color: #f8f9fa;
+  border-right: 1px solid #eaecf0;
+  z-index: 100;
+  transition: width 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.wiki-clean-mode body:not(.skin-vector-2022) #mw-panel:hover,
+html.wiki-clean-mode body:not(.skin-vector-2022) #mw-panel:focus-within {
+  width: 11em !important;
+  overflow-y: auto !important;
+  opacity: 1;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.12);
+}
+
+html.wiki-clean-mode body:not(.skin-vector-2022) .mw-body,
+html.wiki-clean-mode body:not(.skin-vector-2022) #footer,
+html.wiki-clean-mode body:not(.skin-vector-2022) #left-navigation {
+  margin-left: 3.2em !important;
+  transition: margin-left 0.2s ease;
+}
+
+html.wiki-clean-mode body:not(.skin-vector-2022) #mw-head-base {
+  margin-left: 2.4em !important;
+}
+
+/* Vector 2022 ダークテーマ対応 */
+html.wiki-clean-mode.skin-theme-clientpref-night #vector-toc,
+html.wiki-clean-mode.skin-theme-clientpref-night .vector-toc,
+html.wiki-clean-mode.skin-theme-clientpref-night #vector-main-menu-pinned-container,
+html.wiki-clean-mode.skin-theme-clientpref-night #vector-appearance-pinned-container {
+  border-color: #3a3f47;
+  background-color: rgba(24, 26, 30, 0.94);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.wiki-clean-mode.skin-theme-clientpref-os #vector-toc,
+  html.wiki-clean-mode.skin-theme-clientpref-os .vector-toc,
+  html.wiki-clean-mode.skin-theme-clientpref-os #vector-main-menu-pinned-container,
+  html.wiki-clean-mode.skin-theme-clientpref-os #vector-appearance-pinned-container {
+    border-color: #3a3f47;
+    background-color: rgba(24, 26, 30, 0.94);
+  }
+}
+
+/* 3. 右下の切り替えボタン */
+#wiki-clean-toggle-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #3366cc;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #202122;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+#wiki-clean-toggle-btn:hover {
+  background-color: #f0f4ff;
+  border-color: #2a4b8d;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+#wiki-clean-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+#wiki-clean-toggle-btn:focus-visible {
+  outline: 3px solid #3366cc;
+  outline-offset: 2px;
+}
+
+#wiki-clean-toggle-btn[aria-pressed="true"] {
+  background-color: #3366cc;
+  border-color: #2a4b8d;
+  color: #ffffff;
+}
+
+#wiki-clean-toggle-btn[aria-pressed="true"]:hover {
+  background-color: #2a4b8d;
+}
+
+html.skin-theme-clientpref-night #wiki-clean-toggle-btn {
+  background-color: #1f2328;
+  color: #f0f6fc;
+  border-color: #5b8def;
+}
+
+html.skin-theme-clientpref-night #wiki-clean-toggle-btn:hover {
+  background-color: #2b323d;
+}
+
+html.skin-theme-clientpref-night #wiki-clean-toggle-btn[aria-pressed="true"] {
+  background-color: #3366cc;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os #wiki-clean-toggle-btn {
+    background-color: #1f2328;
+    color: #f0f6fc;
+    border-color: #5b8def;
+  }
+
+  html.skin-theme-clientpref-os #wiki-clean-toggle-btn:hover {
+    background-color: #2b323d;
+  }
+
+  html.skin-theme-clientpref-os #wiki-clean-toggle-btn[aria-pressed="true"] {
+    background-color: #3366cc;
+    color: #ffffff;
+  }
+}
+
+@media print {
+  #wiki-clean-toggle-btn {
+    display: none !important;
+  }
+}
