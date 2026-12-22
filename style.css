@@ -37,9 +37,10 @@
   touch-action: none;
 }
 
-/* ドラッグ中のカーソル表示 */
+/* ドラッグ中のカーソル表示（アニメーション中は動きを一時停止して操作しやすくする） */
 #copilot-tomato-character.is-dragging {
   cursor: grabbing;
+  animation: none;
 }
 
 /* なでられたときの弾むアニメーション */
@@ -112,5 +113,664 @@
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) translateX(var(--drift-x, 0px)) translateY(-98px) scale(0.8);
+  }
+}
+
+/* ジュースを飲んでいる間のトマトの上下の小さな動き */
+#copilot-tomato-character.is-drinking {
+  transform-origin: center bottom;
+  animation: copilot-tomato-drink 0.36s ease-in-out infinite;
+}
+
+@keyframes copilot-tomato-drink {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(3px) scale(1.02, 0.98);
+  }
+}
+
+/* トマト右クリック時に表示する専用メニュー */
+#copilot-tomato-context-menu {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  min-width: 120px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #e6c6c8;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(92, 44, 44, 0.2);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.copilot-tomato-menu-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #8b1e24;
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.copilot-tomato-menu-item:hover:not(:disabled) {
+  background: #fff0f1;
+}
+
+.copilot-tomato-menu-item:active:not(:disabled) {
+  background: #ffe0e3;
+}
+
+.copilot-tomato-menu-item:disabled {
+  cursor: default;
+  opacity: 0.5;
+  color: #9e6b70;
+}
+
+/* トマトの口元へ移動するトマトジュースカップ（マウス操作の邪魔をしない） */
+.copilot-tomato-juice-cup {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  display: block;
+  width: 48px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  animation: copilot-tomato-juice-move 2.6s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.copilot-tomato-juice-cup-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+
+.copilot-tomato-juice-cup.is-flipped .copilot-tomato-juice-cup-inner {
+  transform: scaleX(-1);
+}
+
+.copilot-tomato-juice-cup svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgba(92, 44, 44, 0.22));
+}
+
+@keyframes copilot-tomato-juice-move {
+  0% {
+    opacity: 0;
+    transform: translate(var(--start-x, 0px), var(--start-y, 0px)) scale(0.35) rotate(calc(-8deg * var(--tilt-dir, 1)));
+  }
+  10% {
+    opacity: 1;
+    transform: translate(var(--start-x, 0px), var(--start-y, 0px)) scale(1) rotate(calc(-4deg * var(--tilt-dir, 1)));
+  }
+  25% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), var(--mouth-y, 0px)) scale(1) rotate(calc(10deg * var(--tilt-dir, 1)));
+  }
+  38% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), var(--mouth-y, 0px)) scale(1) rotate(calc(14deg * var(--tilt-dir, 1)));
+  }
+  50% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), calc(var(--mouth-y, 0px) + 2px)) scale(1) rotate(calc(11deg * var(--tilt-dir, 1)));
+  }
+  63% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), var(--mouth-y, 0px)) scale(1) rotate(calc(14deg * var(--tilt-dir, 1)));
+  }
+  75% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), calc(var(--mouth-y, 0px) + 2px)) scale(1) rotate(calc(11deg * var(--tilt-dir, 1)));
+  }
+  83% {
+    opacity: 1;
+    transform: translate(var(--mouth-x, 0px), var(--mouth-y, 0px)) scale(1) rotate(calc(8deg * var(--tilt-dir, 1)));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mouth-x, 0px), calc(var(--mouth-y, 0px) - 10px)) scale(0.5) rotate(0deg);
+  }
+}
+
+/* 飲んでいる間にカップのジュースが少しずつ減る動き */
+.copilot-tomato-juice-liquid.is-draining {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: copilot-tomato-juice-drain 1.5s linear 0.65s forwards;
+}
+
+@keyframes copilot-tomato-juice-drain {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(25px);
+  }
+}
+
+/* Copilotの文章生成中・生成終了後のリアクション（控えめで自然な動き） */
+#copilot-tomato-character.is-talk-nod,
+#copilot-tomato-character.is-talk-sway,
+#copilot-tomato-character.is-talk-hop,
+#copilot-tomato-character.is-talk-tilt,
+#copilot-tomato-character.is-talk-afterglow,
+#copilot-tomato-character.is-talk-finish {
+  transform-origin: center bottom;
+}
+
+/* 生成中：小さく頷く */
+#copilot-tomato-character.is-talk-nod {
+  animation: copilot-tomato-talk-nod 0.68s ease-in-out;
+}
+
+@keyframes copilot-tomato-talk-nod {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(3px) scale(1.02, 0.98);
+  }
+  70% {
+    transform: translateY(-1px) scale(0.99, 1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 生成中：左右に揺れる */
+#copilot-tomato-character.is-talk-sway {
+  animation: copilot-tomato-talk-sway 0.96s ease-in-out;
+}
+
+@keyframes copilot-tomato-talk-sway {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  28% {
+    transform: translateX(-2px) rotate(-3.5deg);
+  }
+  66% {
+    transform: translateX(2px) rotate(3.5deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* 生成中：軽く跳ねる */
+#copilot-tomato-character.is-talk-hop {
+  animation: copilot-tomato-talk-hop 0.72s ease-out;
+}
+
+@keyframes copilot-tomato-talk-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(2px) scale(1.03, 0.97);
+  }
+  55% {
+    transform: translateY(-7px) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 生成中：少し傾く */
+#copilot-tomato-character.is-talk-tilt {
+  animation: copilot-tomato-talk-tilt 0.92s ease-in-out;
+}
+
+@keyframes copilot-tomato-talk-tilt {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-5deg) translateY(1px);
+  }
+  68% {
+    transform: rotate(2deg) translateY(0);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+/* 生成終了後：余韻のゆったりした揺れ */
+#copilot-tomato-character.is-talk-afterglow {
+  animation: copilot-tomato-talk-afterglow 1.25s ease-in-out infinite;
+}
+
+@keyframes copilot-tomato-talk-afterglow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(2px) rotate(-2deg);
+  }
+  65% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+
+/* 生成終了後の最後：小さく頷いて満足そうに戻る */
+#copilot-tomato-character.is-talk-finish {
+  animation: copilot-tomato-talk-finish 0.95s ease-in-out;
+}
+
+@keyframes copilot-tomato-talk-finish {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  30% {
+    transform: translateY(4px) scale(1.03, 0.97);
+  }
+  60% {
+    transform: translateY(-2px) rotate(1.5deg) scale(0.99, 1.01);
+  }
+  82% {
+    transform: translateY(1px) rotate(-1deg) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+}
+
+/* 返答内容に応じたリアクション（生成中の動きとは別に管理） */
+#copilot-tomato-character.is-react-surprise,
+#copilot-tomato-character.is-react-nod,
+#copilot-tomato-character.is-react-tilt,
+#copilot-tomato-character.is-react-bounce,
+#copilot-tomato-character.is-react-deep-nod,
+#copilot-tomato-character.is-react-special {
+  transform-origin: center bottom;
+}
+
+/* 驚き・意外な内容：ぴょんと跳ねる */
+#copilot-tomato-character.is-react-surprise {
+  animation: copilot-tomato-react-surprise 0.9s ease-out;
+}
+
+@keyframes copilot-tomato-react-surprise {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(2px) scale(1.08, 0.92);
+  }
+  44% {
+    transform: translateY(-15px) scale(0.96, 1.07);
+  }
+  72% {
+    transform: translateY(1px) scale(1.03, 0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 説明・知識の紹介：小さく頷く */
+#copilot-tomato-character.is-react-nod {
+  animation: copilot-tomato-react-nod 1s ease-in-out;
+}
+
+@keyframes copilot-tomato-react-nod {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(4px) scale(1.02, 0.98);
+  }
+  50% {
+    transform: translateY(0) scale(1, 1);
+  }
+  75% {
+    transform: translateY(3px) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 難しい内容：少し首をかしげる */
+#copilot-tomato-character.is-react-tilt {
+  animation: copilot-tomato-react-tilt 1.45s ease-in-out;
+}
+
+@keyframes copilot-tomato-react-tilt {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  28% {
+    transform: rotate(-8deg) translateY(1px);
+  }
+  65% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+/* 面白い内容：楽しそうに弾む */
+#copilot-tomato-character.is-react-bounce {
+  animation: copilot-tomato-react-bounce 1.2s ease-in-out;
+}
+
+@keyframes copilot-tomato-react-bounce {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  20% {
+    transform: translateY(-10px) rotate(-4deg) scale(0.98, 1.04);
+  }
+  42% {
+    transform: translateY(0) rotate(0deg) scale(1.04, 0.96);
+  }
+  64% {
+    transform: translateY(-8px) rotate(4deg) scale(0.98, 1.04);
+  }
+  84% {
+    transform: translateY(0) rotate(-1deg) scale(1.01, 0.99);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+}
+
+/* 納得できる内容：ゆっくり頷く */
+#copilot-tomato-character.is-react-deep-nod {
+  animation: copilot-tomato-react-deep-nod 1.6s ease-in-out;
+}
+
+@keyframes copilot-tomato-react-deep-nod {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  32% {
+    transform: translateY(6px) scale(1.04, 0.96);
+  }
+  64% {
+    transform: translateY(-2px) scale(0.99, 1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 特別反応（「トマト」「とまと」「tomato」）：大きく嬉しそうに跳ねる */
+#copilot-tomato-character.is-react-special {
+  animation: copilot-tomato-react-special 1.35s ease-in-out;
+}
+
+@keyframes copilot-tomato-react-special {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  14% {
+    transform: translateY(2px) scale(1.09, 0.91);
+  }
+  34% {
+    transform: translateY(-20px) rotate(-6deg) scale(0.95, 1.08);
+  }
+  52% {
+    transform: translateY(0) rotate(0deg) scale(1.06, 0.94);
+  }
+  70% {
+    transform: translateY(-13px) rotate(6deg) scale(0.97, 1.05);
+  }
+  86% {
+    transform: translateY(1px) rotate(-2deg) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+}
+
+/* トマトの近くに出る丸みのある小さな吹き出し（常に前面・マウス操作を邪魔しない） */
+#copilot-tomato-speech-bubble {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1;
+  box-sizing: border-box;
+  max-width: 180px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 2px solid #e7b5ba;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #6e1f26;
+  box-shadow: 0 4px 12px rgba(92, 44, 44, 0.18);
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: var(--tail-left, 50%) 100%;
+  animation: copilot-tomato-bubble-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+#copilot-tomato-speech-bubble::before,
+#copilot-tomato-speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--tail-left, 50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  transform: translateX(-50%);
+}
+
+/* 通常時（トマトの上に出す）下向きしっぽ */
+#copilot-tomato-speech-bubble::before {
+  bottom: -9px;
+  border-width: 9px 7px 0 7px;
+  border-color: #e7b5ba transparent transparent transparent;
+}
+
+#copilot-tomato-speech-bubble::after {
+  bottom: -6px;
+  border-width: 7px 5.5px 0 5.5px;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+/* 上に余裕がないとき（トマトの下に出す）上向きしっぽ */
+#copilot-tomato-speech-bubble.is-below {
+  transform-origin: var(--tail-left, 50%) 0%;
+}
+
+#copilot-tomato-speech-bubble.is-below::before {
+  top: -9px;
+  bottom: auto;
+  border-width: 0 7px 9px 7px;
+  border-color: transparent transparent #e7b5ba transparent;
+}
+
+#copilot-tomato-speech-bubble.is-below::after {
+  top: -6px;
+  bottom: auto;
+  border-width: 0 5.5px 7px 5.5px;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+/* 特別反応「とまと！」用のかわいい強調スタイル */
+#copilot-tomato-speech-bubble.is-special {
+  padding: 7px 14px;
+  border-color: #e63946;
+  background: #fff5f6;
+  color: #c92a35;
+  font-size: 14px;
+  box-shadow: 0 5px 14px rgba(230, 57, 70, 0.28);
+}
+
+#copilot-tomato-speech-bubble.is-special::before {
+  border-color: #e63946 transparent transparent transparent;
+}
+
+#copilot-tomato-speech-bubble.is-special::after {
+  border-color: #fff5f6 transparent transparent transparent;
+}
+
+#copilot-tomato-speech-bubble.is-special.is-below::before {
+  border-color: transparent transparent #e63946 transparent;
+}
+
+#copilot-tomato-speech-bubble.is-special.is-below::after {
+  border-color: transparent transparent #fff5f6 transparent;
+}
+
+#copilot-tomato-speech-bubble.is-hiding {
+  animation: copilot-tomato-bubble-out 0.24s ease-in forwards;
+}
+
+@keyframes copilot-tomato-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes copilot-tomato-bubble-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.88);
+  }
+}
+
+/* 睡眠状態：位置やサイズは変えず、閉じた目とZzzオーバーレイを重ねる */
+#copilot-tomato-character.is-sleeping {
+  /* 本体色とオーバーレイの目隠し色を一致させるため filter は変更しない */
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+#copilot-tomato-sleep-overlay {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.copilot-tomato-sleep-eyes {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.copilot-tomato-zzz {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.copilot-tomato-z {
+  position: absolute;
+  color: #5c6f9c;
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow:
+    -1px -1px 0 #ffffff,
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     0 1px 4px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  animation: copilot-tomato-zzz-float 2.6s ease-in-out infinite;
+}
+
+.copilot-tomato-z-1 {
+  left: 6px;
+  top: 18px;
+  font-size: 11px;
+  animation-delay: 0s;
+}
+
+.copilot-tomato-z-2 {
+  left: 16px;
+  top: 8px;
+  font-size: 14px;
+  animation-delay: 0.75s;
+}
+
+.copilot-tomato-z-3 {
+  left: 27px;
+  top: -2px;
+  font-size: 18px;
+  animation-delay: 1.5s;
+}
+
+@keyframes copilot-tomato-zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.8);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate(2px, -2px) scale(1);
+  }
+  70% {
+    opacity: 0.85;
+    transform: translate(5px, -10px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -18px) scale(0.96);
   }
 }
