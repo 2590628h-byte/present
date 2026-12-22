@@ -1,0 +1,116 @@
+/* Copilot画面の右下に最前面表示するトマトのキャラクター */
+#copilot-tomato-character {
+  /* 画面の右下に固定配置する */
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+
+  /* 常に最前面に表示する（32bit整数の最大値） */
+  z-index: 2147483647;
+
+  /* 縦横比を維持したままサイズを調整する */
+  display: block;
+  width: 110px;
+  height: auto;
+  max-width: 30vw;
+  max-height: 30vh;
+  object-fit: contain;
+
+  /* ページ側のCSSの影響を受けにくくする */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+
+  /* 画像のシルエットに沿った控えめな影 */
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+
+  /* ドラッグ操作しやすい設定（画像以外には影響しない） */
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+}
+
+/* ドラッグ中のカーソル表示 */
+#copilot-tomato-character.is-dragging {
+  cursor: grabbing;
+}
+
+/* なでられたときの弾むアニメーション */
+#copilot-tomato-character.is-petted {
+  transform-origin: center bottom;
+  animation: copilot-tomato-bounce 0.42s ease;
+}
+
+@keyframes copilot-tomato-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  25% {
+    transform: scale(1.06, 0.94) translateY(0);
+  }
+  55% {
+    transform: scale(0.97, 1.05) translateY(-8px);
+  }
+  80% {
+    transform: scale(1.02, 0.98) translateY(-2px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+/* トマトの周囲から浮かぶハート（操作の邪魔にならないようにする） */
+.copilot-tomato-heart {
+  position: fixed;
+  z-index: 2147483647;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  animation-name: copilot-tomato-heart-float;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.copilot-tomato-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes copilot-tomato-heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(0) translateY(0) scale(0.5);
+  }
+  15% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) translateX(calc(var(--drift-x, 0px) * 0.25)) translateY(-16px) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) translateX(calc(var(--drift-x, 0px) * -0.35)) translateY(-48px) scale(1.05);
+  }
+  80% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) translateX(calc(var(--drift-x, 0px) * 0.5)) translateY(-76px) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(var(--drift-x, 0px)) translateY(-98px) scale(0.8);
+  }
+}

@@ -1,0 +1,28 @@
+
+
+{
+  "manifest_version": 3,
+  "name": "Copilot Tomato Character",
+  "version": "1.0.0",
+  "description": "Copilot画面にトマトを表示します。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://copilot.microsoft.com/*",
+        "https://copilot.cloud.microsoft/*"
+      ],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/tomato.png"],
+      "matches": [
+        "https://copilot.microsoft.com/*",
+        "https://copilot.cloud.microsoft/*"
+      ]
+    }
+  ]
+}
